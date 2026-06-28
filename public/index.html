@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lateral-P455" />
+  <title>Lateral-P455</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- Lock screen -->
+    <section id="lock" class="card hidden">
+      <div class="brand"><span class="logo">⟿</span><b>Lateral-P455</b></div>
+      <p class="muted">Name this device, then enter your passphrase. Use the <b>same passphrase on every
+        device</b> — it's the key that encrypts everything and never leaves this device.</p>
+      <input id="aliasInput" type="text" placeholder="This device's name (e.g. Laptop)" autocomplete="off" autocapitalize="words" />
+      <input id="passInput" type="password" placeholder="Passphrase" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <label class="check"><input type="checkbox" id="secure" /> Extra security — don't save the passphrase; lock when idle</label>
+      <button id="unlockBtn" class="btn">Unlock</button>
+      <p class="hint" id="lockHint"></p>
+    </section>
+
+    <!-- Main -->
+    <section id="main" class="hidden">
+      <header class="topbar">
+        <div class="brand"><span class="logo">⟿</span><b>Lateral-P455</b></div>
+        <div class="row">
+          <button id="settingsBtn" class="icon" title="Settings">⚙</button>
+          <button id="lockBtn" class="icon" title="Lock this device">🔒</button>
+        </div>
+      </header>
+
+      <div id="settings" class="card settings hidden">
+        <label class="setrow"><span>Device name</span><input id="aliasSetting" type="text" placeholder="e.g. Laptop" autocomplete="off" /></label>
+        <label class="setrow"><span>Auto-delete</span><select id="ttlSelect"></select></label>
+        <p class="muted small">Device name shows on every message you send + up top. Auto-delete applies to new items — <b>Delete after read</b> removes it once opened; <b>7 days</b> is the max.</p>
+      </div>
+
+      <div class="composer card">
+        <div class="fromline"><span class="muted small">Sending as</span><span id="who" class="whochip" title="This device"></span></div>
+        <textarea id="text" rows="3" maxlength="20000" placeholder="Type or paste — Enter to pass, Shift+Enter for a new line"></textarea>
+        <div class="row between wrap">
+          <span id="counter" class="muted small">0 / 20,000</span>
+          <div class="row">
+            <button id="fileBtn" class="btn ghost">📎 File</button>
+            <button id="pasteBtn" class="btn ghost">Paste</button>
+            <button id="sendBtn" class="btn">Pass it →</button>
+          </div>
+        </div>
+        <input id="fileInput" type="file" hidden />
+        <p class="hint" id="sendHint"></p>
+      </div>
+
+      <div class="row between section">
+        <h2>Recent</h2>
+        <div class="row">
+          <button id="refreshBtn" class="icon" title="Refresh">↻</button>
+          <button id="clearBtn" class="icon" title="Clear all">🗑</button>
+        </div>
+      </div>
+      <div id="list" class="list"></div>
+      <p id="empty" class="muted center hidden">Nothing yet — pass something from your other device.</p>
+      <p class="foot">End-to-end encrypted · file names hidden · auto-deletes (you choose when) · only your devices</p>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

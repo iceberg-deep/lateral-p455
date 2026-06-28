@@ -1,0 +1,22 @@
+name = "lateral-p455"
+pages_build_output_dir = "public"
+compatibility_date = "2024-11-01"
+
+# Optional: host(s) fronted by Cloudflare Access (login-gated), comma-separated for several.
+# On these hosts the app trusts Access as the login and skips the GATE_TOKEN check.
+# Leave blank if you only use the gate token. See the README "Authentication" section.
+[vars]
+ACCESS_HOST = ""
+
+# D1 stores ONLY end-to-end-encrypted blobs (salt / iv / ciphertext), keyed by the per-user "owner".
+# Create it, then paste the id below:   npx wrangler d1 create lateral-p455-db
+[[d1_databases]]
+binding = "DB"
+database_name = "lateral-p455-db"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+
+# R2 holds end-to-end-encrypted FILE blobs (ciphertext only). File metadata lives encrypted in D1.
+# Create it:   npx wrangler r2 bucket create lateral-p455-files
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "lateral-p455-files"
